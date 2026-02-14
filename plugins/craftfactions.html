@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftFactions | MooshBrixa Portfolio</title>
+  <link rel="icon" href="../pfp.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Specific overrides for the Showcase Page */
+    .showcase-container {
+      padding: 60px 5%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 80vh;
+    }
+
+    .big-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--blur));
+      padding: 50px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      max-width: 1000px;
+      width: 100%;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      transform: translateX(-5px);
+    }
+
+    .big-card h1 {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--text-main);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .description-content h2 {
+      text-align: left;
+      font-size: 1.5rem;
+      margin: 30px 0 15px 0;
+      color: var(--primary-dark);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .feature-list li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-list li i {
+      color: var(--accent);
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #24292e;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .github-btn:hover {
+      background: #444;
+      transform: translateY(-2px);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 30px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .stat-item strong {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <header>
+    <div class="logo">
+      <img src="../semi.png" alt="Logo" class="nav-logo"> Moosh
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <button class="toggle-btn" id="themeToggle">☀️</button>
+    </nav>
+  </header>
+
+  <main class="showcase-container">
+    <div class="big-card">
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+      
+      <h1>CraftFactions</h1>
+      <div class="tag">Paper 1.21.x | Open Source</div>
+
+      <div class="description-content">
+        <p>CraftFactions is a comprehensive reimagining of the classic Factions experience, built from the ground up to support modern Paper builds. It focuses on the delicate balance between high-intensity competitive raiding and a sustainable peaceful economy, providing a framework that prevents server "burnout."</p>
+
+        <h2><i class="fas fa-swords"></i> War & Raiding Mechanics</h2>
+        <ul class="feature-list">
+          <li><i class="fas fa-fire"></i> <strong>Dynamic War System:</strong> Advanced territory claiming with integrated "Power" levels that fluctuate based on player performance.</li>
+          <li><i class="fas fa-bomb"></i> <strong>Optimized Raiding:</strong> Custom TNT mechanics and specialized cannoning logic designed to respect server performance while keeping raids exciting.</li>
+          <li><i class="fas fa-shield-alt"></i> <strong>Anti-Grief Protection:</strong> Robust land protection systems that allow for tactical raiding without permanent map destruction.</li>
+        </ul>
+
+        <h2><i class="fas fa-hammer"></i> Custom Tools & Gameplay</h2>
+        <ul class="feature-list">
+          <li><i class="fas fa-tools"></i> <strong>Utility Tools:</strong> A suite of "More More Tools" including faction-exclusive gathering equipment and tactical items.</li>
+          <li><i class="fas fa-balance-scale"></i> <strong>The Grind/Peace Balance:</strong> Built-in economic features that reward long-term stability and faction growth, not just combat.</li>
+          <li><i class="fas fa-users-cog"></i> <strong>Core Factions:</strong> All standard features—ranks, permissions, internal chat, and relationship systems (Allies/Enemies)—are fully supported.</li>
+        </ul>
+
+        <h2><i class="fas fa-code-branch"></i> Open Source Repository</h2>
+        <p>This project is maintained as a <strong>Public Plugin</strong>. It serves as a robust codebase for developers looking to understand modern Faction API implementations or for server owners wanting a customizable base.</p>
+        
+        <a href="https://github.com/craftwards-backups/CraftFactions" target="_blank" class="github-btn">
+          <i class="fab fa-github"></i> View on GitHub
+        </a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span>Language</span>
+          <strong>Java / Maven</strong>
+        </div>
+        <div class="stat-item">
+          <span>Type</span>
+          <strong>Public Plugin</strong>
+        </div>
+        <div class="stat-item">
+          <span>Target</span>
+          <strong>Competitive Factions</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Moosh304 2026 — CraftFactions Project Showcase</p>
+  </footer>
+
+  <script>
+    // Theme Toggle
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    // Simple Fade-in for the big card
+    window.onload = () => {
+      document.querySelector('.big-card').style.opacity = "1";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bottle Exp | MooshBrixa Portfolio</title>
+  <link rel="icon" href="../pfp.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Showcase Page Specific Styles */
+    .showcase-container {
+      padding: 60px 5%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 80vh;
+    }
+
+    .big-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--blur));
+      padding: 50px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      max-width: 900px; /* Slightly tighter width for better reading */
+      width: 100%;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .back-link:hover { transform: translateX(-5px); }
+
+    .big-card h1 {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--text-main);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    /* Content Styling */
+    .description-content {
+      text-align: left; /* Ensures text isn't centered */
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    }
+
+    /* Feature Blocks */
+    .feature-block {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-block:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .cmd-badge {
+      background: #2b2b2b;
+      color: #76e094; /* Light green for code */
+      font-family: 'Courier New', monospace;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: 1px solid #444;
+    }
+
+    .feature-desc {
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .feature-img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: block;
+    }
+
+    /* Modrinth Button */
+    .modrinth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #30B27B;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      margin-top: 20px;
+      width: 100%;
+    }
+    .modrinth-btn:hover { background: #249163; transform: scale(1.02); }
+
+    /* Footer Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 30px;
+    }
+    
+    .stat-item { text-align: center; }
+    .stat-item span { display: block; font-size: 0.9rem; opacity: 0.7; }
+    .stat-item strong { font-size: 1.2rem; color: var(--primary); }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .feature-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <header>
+    <div class="logo">
+      <img src="../semi.png" alt="Logo" class="nav-logo"> Moosh
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <button class="toggle-btn" id="themeToggle">☀️</button>
+    </nav>
+  </header>
+
+  <main class="showcase-container">
+    <div class="big-card">
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+      
+      <h1>Bottle Exp</h1>
+      <div class="tag">Paper Utility | Lightweight</div>
+
+      <div class="description-content">
+        <p class="intro-text">
+          Bottle Exp is a lightweight Paper plugin designed to improve the overall Minecraft experience. 
+          Created in a single day to replicate the famous <strong>Earth MC Bottle XP</strong> mechanics, 
+          it provides a seamless way to store, trade, and utilize experience points.
+        </p>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="cmd-badge">/b mend</div>
+            <h3>Instant Mending</h3>
+          </div>
+          <p class="feature-desc">Spend your current experience on the go to mend the item in your hand instantly.</p>
+          <img src="https://cdn.modrinth.com/data/cached_images/4c1b2dee9378028075da13905c3521c84838266d.png" alt="Mending Items" class="feature-img">
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="cmd-badge">/b stats</div>
+            <h3>XP Statistics</h3>
+          </div>
+          <p class="feature-desc">View detailed stats about your current experience points and levels.</p>
+          <img src="https://cdn.modrinth.com/data/cached_images/96b0abb41c29e87d797036b8c85daae865bb5332.png" alt="Player Stats" class="feature-img">
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="cmd-badge">/b store &lt;exp&gt; &lt;bottles&gt;</div>
+            <h3>Store Experience</h3>
+          </div>
+          <p class="feature-desc">Store specific amounts of experience into custom XP bottles for safe keeping or trading.</p>
+          <img src="https://cdn.modrinth.com/data/cached_images/87ee20641a8e77770eb6299f0c72a426b15cbfcd.png" alt="Custom Bottles" class="feature-img">
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="cmd-badge">/b convert</div>
+            <h3>Direct Conversion</h3>
+          </div>
+          <p class="feature-desc">Absorb XP Bottles directly into your bar without having to splash them on the ground.</p>
+          <img src="https://cdn.modrinth.com/data/cached_images/c092ea92725334f8d0c546dc933004840781d20a.png" alt="Converting XP" class="feature-img">
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <div class="cmd-badge">/b help</div>
+            <h3>Full Command List</h3>
+          </div>
+          <p class="feature-desc">Access the in-game help menu to see all available utilities.</p>
+          <img src="https://cdn.modrinth.com/data/cached_images/ad3cc7c4e6af8e93c3532ce2ca540e8fbf5be764.png" alt="Help Screen" class="feature-img">
+        </div>
+
+        <a href="https://modrinth.com/plugin/bottle-exp" target="_blank" class="modrinth-btn">
+          <i class="fas fa-download"></i> Download on Modrinth
+        </a>
+
+        <div class="contact-info">
+          <p>Found a bug or have a question? DM <strong>mooshbrixa</strong> on Discord.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span>Platform</span>
+          <strong>Paper</strong>
+        </div>
+        <div class="stat-item">
+          <span>License</span>
+          <strong>Open Source</strong>
+        </div>
+        <div class="stat-item">
+          <span>Category</span>
+          <strong>Utility</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Moosh304 2026 — Bottle Exp Project Showcase</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    window.onload = () => {
+      document.querySelector('.big-card').style.opacity = "1";
+    };
+  </script>
+</body>
+</html>
