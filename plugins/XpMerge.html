@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XpMerge | MooshBrixa Portfolio</title>
+  <link rel="icon" href="../pfp.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .showcase-container {
+      padding: 60px 5%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 80vh;
+    }
+
+    .big-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--blur));
+      padding: 50px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      max-width: 900px;
+      width: 100%;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .back-link:hover { transform: translateX(-5px); }
+
+    .big-card h1 {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--text-main);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .description-content {
+      text-align: left;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    }
+
+    .feature-block {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-block:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .feature-header h3 { margin: 0; font-size: 1.1rem; }
+
+    .feature-icon {
+      font-size: 1.6rem;
+      width: 40px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .feature-desc {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    /* Command/permission table */
+    .cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .cmd-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .cmd-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #ccc;
+      vertical-align: top;
+    }
+
+    .cmd-table td:first-child {
+      font-family: 'Courier New', monospace;
+      color: #76e094;
+      white-space: nowrap;
+    }
+
+    /* Dupe-safe compat table */
+    .compat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .compat-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .compat-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #ccc;
+      vertical-align: middle;
+    }
+
+    .compat-table td:first-child {
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .compat-table a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .compat-table a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Config block */
+    .config-block {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px 25px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #a8d8a0;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+
+    .config-comment { color: #666; }
+    .config-key { color: #79b8ff; }
+    .config-value { color: #f0a040; }
+
+    /* Platform badges */
+    .platform-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .platform-badge strong { color: var(--primary); }
+    .platform-badge span { color: #aaa; font-size: 0.82rem; }
+
+    /* Install steps */
+    .install-steps {
+      counter-reset: step-counter;
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0 0;
+    }
+
+    .install-steps li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .install-steps li:last-child { border-bottom: none; }
+
+    .install-steps li::before {
+      content: counter(step-counter);
+      background: var(--primary);
+      color: #000;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .inline-code {
+      background: #2b2b2b;
+      color: #76e094;
+      font-family: 'Courier New', monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      border: 1px solid #444;
+    }
+
+    .warn-note {
+      background: rgba(255, 180, 0, 0.07);
+      border: 1px solid rgba(255, 180, 0, 0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #e0c060;
+      margin-top: 15px;
+    }
+
+    .info-note {
+      background: rgba(100, 180, 255, 0.06);
+      border: 1px solid rgba(100, 180, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #90c8f0;
+      margin-top: 15px;
+    }
+
+    /* Modrinth Button */
+    .modrinth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #30B27B;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      margin-top: 20px;
+      width: 100%;
+    }
+    .modrinth-btn:hover { background: #249163; transform: scale(1.02); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 30px;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-item span { display: block; font-size: 0.9rem; opacity: 0.7; }
+    .stat-item strong { font-size: 1.2rem; color: var(--primary); }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .feature-header { flex-direction: column; align-items: flex-start; }
+      .big-card { padding: 30px 20px; }
+      .big-card h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <header>
+    <div class="logo">
+      <img src="../semi.png" alt="Logo" class="nav-logo"> Moosh
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <button class="toggle-btn" id="themeToggle">☀️</button>
+    </nav>
+  </header>
+
+  <main class="showcase-container">
+    <div class="big-card">
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+
+      <h1>XpMerge</h1>
+      <div class="tag">Paper / Folia Performance | Lightweight</div>
+
+      <div class="description-content">
+
+        <p class="intro-text">
+          <strong>Less orbs. More frames. Same XP.</strong><br>
+          XpMerge is a lean, Folia-native XP orb merging plugin built for servers that care about performance. 
+          Every configured interval, it sweeps all loaded chunks, finds clusters of experience orbs in close 
+          proximity, and collapses them into a single orb — no XP lost, no exploits, no drama.
+        </p>
+
+        <!-- Features -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🔁</span>
+            <h3>Interval-Based Sweeping</h3>
+          </div>
+          <p class="feature-desc">
+            Merges fire on a configurable tick schedule, not every frame. Tune the interval to balance 
+            aggression against CPU overhead — default is every 5 ticks (quarter second).
+          </p>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">📐</span>
+            <h3>Radius-Based Clustering</h3>
+          </div>
+          <p class="feature-desc">
+            Orbs within a set block radius collapse into one, preserving total XP exactly. 
+            Massive mob farms, XP grinders, and enchanting setups can spawn hundreds of orbs 
+            in seconds — XpMerge kills that lag at the source by reducing entity count without 
+            touching collection logic.
+          </p>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🧵</span>
+            <h3>Folia-Native Threading</h3>
+          </div>
+          <p class="feature-desc">
+            Uses <span class="inline-code">RegionScheduler</span> per 8×8 chunk region, meaning all 
+            entity reads and writes happen on the correct regional thread with zero unsafe cross-region 
+            access. Folia support is first-class — the sweep architecture was designed around 
+            <span class="inline-code">RegionScheduler</span> from the ground up, not bolted on after.
+          </p>
+          <div class="platform-row">
+            <div class="platform-badge">
+              <i class="fas fa-server"></i>
+              <div><strong>Paper</strong> <span>1.21.10 — 1.21.11</span></div>
+            </div>
+            <div class="platform-badge">
+              <i class="fas fa-leaf"></i>
+              <div><strong>Folia</strong> <span>1.21.10 — 1.21.11</span></div>
+            </div>
+          </div>
+          <div class="warn-note">
+            ⚠️ Spigot/Bukkit are <strong>not</strong> supported. Paper or Folia is required.
+          </div>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🔒</span>
+            <h3>Dupe-Safe Design &amp; Bottled XP Compatibility</h3>
+          </div>
+          <p class="feature-desc">
+            XpMerge re-validates every orb immediately before removal. If a player or plugin has 
+            already collected an orb between the sweep scan and the merge execution, that orb is 
+            skipped entirely — XP is never double-counted or awarded twice.
+          </p>
+          <div class="info-note">
+            XP values are accumulated as a <span class="inline-code">long</span> internally before being 
+            written back as an <span class="inline-code">int</span>, preventing overflow edge cases on large 
+            orb clusters. The final value is clamped to <span class="inline-code">Integer.MAX_VALUE</span> as 
+            a hard ceiling.
+          </div>
+          <table class="compat-table" style="margin-top: 20px;">
+            <thead>
+              <tr>
+                <th>Plugin</th>
+                <th>Repository</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Experience Manager (XPM)</td>
+                <td><a href="https://github.com/jwkerr/XPManager" target="_blank">github.com/jwkerr/XPManager</a></td>
+              </tr>
+              <tr>
+                <td>BottleEXP</td>
+                <td><a href="https://github.com/Mooshlol304/BottleEXP-1.21.5" target="_blank">github.com/Mooshlol304/BottleEXP-1.21.5</a></td>
+              </tr>
+              <tr>
+                <td>XP Bottling</td>
+                <td><a href="https://github.com/HoneyBerries/XPBottling" target="_blank">github.com/HoneyBerries/XPBottling</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Commands -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🔧</span>
+            <h3>Commands &amp; Permissions</h3>
+          </div>
+          <p class="feature-desc">All commands require the <span class="inline-code">xpmerge.admin</span> permission, which defaults to OP only.</p>
+          <table class="cmd-table">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>/xpmerge status</td>
+                <td>Shows current interval, radius, debug state, and total orbs merged</td>
+              </tr>
+              <tr>
+                <td>/xpmerge reload</td>
+                <td>Hot-reloads config and restarts the merge task</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Config -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">⚙️</span>
+            <h3>Configuration</h3>
+          </div>
+          <p class="feature-desc">
+            Config is located at <span class="inline-code">plugins/XpMerge/config.yml</span>.
+          </p>
+          <div class="config-block">
+            <span class="config-comment"># How many ticks between each merge sweep. 20 ticks = 1 second.</span><br>
+            <span class="config-comment"># Lower = more aggressive merging, slightly more CPU. Minimum: 1.</span><br>
+            <span class="config-key">merge-interval</span>: <span class="config-value">5</span><br>
+            <br>
+            <span class="config-comment"># Block radius within which orbs are merged together.</span><br>
+            <span class="config-comment"># All orbs within this distance of each other collapse into one.</span><br>
+            <span class="config-key">merge-radius</span>: <span class="config-value">20.00</span><br>
+            <br>
+            <span class="config-comment"># Print a line to console every time orbs are merged.</span><br>
+            <span class="config-comment"># Turn off in production.</span><br>
+            <span class="config-key">debug</span>: <span class="config-value">false</span>
+          </div>
+        </div>
+
+        <!-- Installation -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">📦</span>
+            <h3>Installation</h3>
+          </div>
+          <ol class="install-steps">
+            <li>Download the latest <span class="inline-code">.jar</span> from the releases section below</li>
+            <li>Drop it into your <span class="inline-code">/plugins</span> folder</li>
+            <li>Restart your server <em>(not <span class="inline-code">/reload</span>)</em></li>
+            <li>Edit <span class="inline-code">plugins/XpMerge/config.yml</span> to your liking</li>
+            <li>Use <span class="inline-code">/xpmerge reload</span> to apply config changes live</li>
+          </ol>
+        </div>
+
+        <a href="https://modrinth.com/plugin/xpmerge" target="_blank" class="modrinth-btn">
+          <i class="fas fa-download"></i> Download on Modrinth
+        </a>
+
+        <div class="contact-info">
+          <p>Found a bug or have a question? DM <strong>mooshbrixa</strong> on Discord.</p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span>Platform</span>
+          <strong>Paper / Folia</strong>
+        </div>
+        <div class="stat-item">
+          <span>License</span>
+          <strong>MIT</strong>
+        </div>
+        <div class="stat-item">
+          <span>Category</span>
+          <strong>Performance</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Moosh304 2026 — XpMerge Project Showcase</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    window.onload = () => {
+      document.querySelector('.big-card').style.opacity = "1";
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AntiJoinSpam | MooshBrixa Portfolio</title>
+  <link rel="icon" href="../pfp.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .showcase-container {
+      padding: 60px 5%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 80vh;
+    }
+
+    .big-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(var(--blur));
+      padding: 50px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+      max-width: 900px;
+      width: 100%;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .back-link:hover { transform: translateX(-5px); }
+
+    .big-card h1 {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: var(--text-main);
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .description-content {
+      text-align: left;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .intro-text {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+    }
+
+    /* Feature Blocks */
+    .feature-block {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-block:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .feature-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .feature-icon {
+      font-size: 1.6rem;
+      width: 40px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .feature-desc {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    /* Compat Table */
+    .compat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .compat-table th {
+      text-align: left;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.05);
+      color: var(--primary);
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .compat-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      color: #ccc;
+      vertical-align: top;
+    }
+
+    .compat-table td:first-child {
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Config block */
+    .config-block {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 20px 25px;
+      margin-top: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #a8d8a0;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .config-comment { color: #666; }
+    .config-key { color: #79b8ff; }
+    .config-value { color: #f0a040; }
+
+    /* Platform badges */
+    .platform-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .platform-badge strong { color: var(--primary); }
+    .platform-badge span { color: #aaa; font-size: 0.82rem; }
+
+    /* Installation steps */
+    .install-steps {
+      counter-reset: step-counter;
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0 0;
+    }
+
+    .install-steps li {
+      counter-increment: step-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .install-steps li:last-child { border-bottom: none; }
+
+    .install-steps li::before {
+      content: counter(step-counter);
+      background: var(--primary);
+      color: #000;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .inline-code {
+      background: #2b2b2b;
+      color: #76e094;
+      font-family: 'Courier New', monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      border: 1px solid #444;
+    }
+
+    /* Warning note */
+    .warn-note {
+      background: rgba(255, 180, 0, 0.07);
+      border: 1px solid rgba(255, 180, 0, 0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #e0c060;
+      margin-top: 15px;
+    }
+
+    /* Modrinth Button */
+    .modrinth-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #30B27B;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      margin-top: 20px;
+      width: 100%;
+    }
+    .modrinth-btn:hover { background: #249163; transform: scale(1.02); }
+
+    /* Footer Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 30px;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-item span { display: block; font-size: 0.9rem; opacity: 0.7; }
+    .stat-item strong { font-size: 1.2rem; color: var(--primary); }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .feature-header { flex-direction: column; align-items: flex-start; }
+      .big-card { padding: 30px 20px; }
+      .big-card h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <header>
+    <div class="logo">
+      <img src="../semi.png" alt="Logo" class="nav-logo"> Moosh
+    </div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+      <button class="toggle-btn" id="themeToggle">☀️</button>
+    </nav>
+  </header>
+
+  <main class="showcase-container">
+    <div class="big-card">
+      <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+
+      <h1>AntiJoinSpam</h1>
+      <div class="tag">Paper / Folia Utility | Lightweight</div>
+
+      <div class="description-content">
+
+        <p class="intro-text">
+          <strong>Silence the noise. Keep your chat clean.</strong><br>
+          AntiJoinSpam is a lightweight, high-performance server plugin designed to eliminate the chaos of 
+          repeated join and leave message spam. Whether it's a player with a flaky connection, a bot cycling 
+          through reconnects, or just someone rage-quitting and rejoining — AntiJoinSpam automatically 
+          detects and suppresses the clutter.
+        </p>
+
+        <!-- Features -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🔇</span>
+            <h3>Automatic Suppression</h3>
+          </div>
+          <p class="feature-desc">
+            Join and leave messages are automatically silenced for players who reconnect too frequently 
+            within the configured time window — no manual intervention needed.
+          </p>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">⏱️</span>
+            <h3>Sliding Time-Window Detection</h3>
+          </div>
+          <p class="feature-desc">
+            Tracks logins over a configurable rolling period rather than just raw counts. Set a window of 
+            60 seconds and a max of 2 logins — the 3rd login within that window triggers suppression.
+          </p>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🔌</span>
+            <h3>Plugin Compatibility Layer</h3>
+          </div>
+          <p class="feature-desc">
+            Hooks into the event pipeline <strong>after</strong> other plugins have had their say. Your 
+            custom join messages stay intact — they're silenced when spam is detected, not replaced or broken. 
+            Your formatting, prefixes, and placeholders remain untouched.
+          </p>
+          <table class="compat-table">
+            <thead>
+              <tr>
+                <th>Plugin</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>EssentialsX</td><td>Custom join/leave messages are respected and suppressed cleanly</td></tr>
+              <tr><td>CMI</td><td>Full compatibility with CMI's join/leave message system</td></tr>
+              <tr><td>LuckPerms</td><td>Works alongside prefix/suffix-based join messages</td></tr>
+              <tr><td>AuthMe / NexAuth</td><td>No interference with login-gate plugins</td></tr>
+              <tr><td>Multiverse-Core</td><td>Per-world join messages handled correctly</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">⚡</span>
+            <h3>Async &amp; Efficient</h3>
+          </div>
+          <p class="feature-desc">
+            No main thread blocking. Built for scale. Whether you're running a small SMP or a large network, 
+            AntiJoinSpam stays out of the way.
+          </p>
+        </div>
+
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">🌿</span>
+            <h3>Folia &amp; Paper Support</h3>
+          </div>
+          <p class="feature-desc">
+            Runs seamlessly on both schedulers. Native support for Folia's regionised threading model 
+            alongside standard Paper.
+          </p>
+          <div class="platform-row">
+            <div class="platform-badge">
+              <i class="fas fa-server"></i>
+              <div><strong>Paper</strong> <span>1.21.10 — 1.21.11</span></div>
+            </div>
+            <div class="platform-badge">
+              <i class="fas fa-leaf"></i>
+              <div><strong>Folia</strong> <span>1.21.10 — 1.21.11</span></div>
+            </div>
+          </div>
+          <div class="warn-note">
+            ⚠️ Spigot/Bukkit are <strong>not</strong> officially supported. Paper or Folia is required.
+          </div>
+        </div>
+
+        <!-- Config -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">⚙️</span>
+            <h3>Minimal Config</h3>
+          </div>
+          <p class="feature-desc">
+            Sensible defaults, easy to understand. Config is located at 
+            <span class="inline-code">plugins/AntiJoinSpam/config.yml</span>.
+          </p>
+          <div class="config-block">
+            <span class="config-comment"># ─────────────────────────────────── #</span><br>
+            <span class="config-comment">#  AntiJoinSpam  —  config.yml        #</span><br>
+            <span class="config-comment"># ─────────────────────────────────── #</span><br>
+            <br>
+            <span class="config-comment"># Sliding time window in seconds.</span><br>
+            <span class="config-key">time-window</span>: <span class="config-value">60</span><br>
+            <br>
+            <span class="config-comment"># Max logins allowed before suppression triggers.</span><br>
+            <span class="config-key">max-logins</span>: <span class="config-value">2</span>
+          </div>
+        </div>
+
+        <!-- Installation -->
+        <div class="feature-block">
+          <div class="feature-header">
+            <span class="feature-icon">📦</span>
+            <h3>Installation</h3>
+          </div>
+          <ol class="install-steps">
+            <li>Download the latest <span class="inline-code">.jar</span> from the releases section below</li>
+            <li>Drop it into your <span class="inline-code">/plugins</span> folder</li>
+            <li>Restart your server <em>(not <span class="inline-code">/reload</span>)</em></li>
+            <li>Edit <span class="inline-code">plugins/AntiJoinSpam/config.yml</span> to your liking</li>
+            <li>Use <span class="inline-code">/antijoinspam reload</span> to apply changes without a restart</li>
+          </ol>
+        </div>
+
+        <a href="https://modrinth.com/plugin/ajs#download" target="_blank" class="modrinth-btn">
+          <i class="fas fa-download"></i> Download on Modrinth
+        </a>
+
+        <div class="contact-info">
+          <p>Found a bug or have a question? DM <strong>mooshbrixa</strong> on Discord.</p>
+        </div>
+
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span>Platform</span>
+          <strong>Paper / Folia</strong>
+        </div>
+        <div class="stat-item">
+          <span>License</span>
+          <strong>MIT</strong>
+        </div>
+        <div class="stat-item">
+          <span>Category</span>
+          <strong>Utility</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Moosh304 2026 — AntiJoinSpam Project Showcase</p>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    window.onload = () => {
+      document.querySelector('.big-card').style.opacity = "1";
+    };
+  </script>
+</body>
+</html>
