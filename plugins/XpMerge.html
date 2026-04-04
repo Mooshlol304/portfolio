@@ -328,8 +328,20 @@
       .big-card h1 { font-size: 2.2rem; }
     }
   </style>
+  <style>
+  #swipe-overlay {
+    position: fixed;
+    inset: 0;
+    background: #2563eb;
+    z-index: 99999;
+    transform: translateX(0%);
+    pointer-events: none;
+    will-change: transform;
+  }
+</style>
 </head>
 <body class="dark">
+    <div id="swipe-overlay"></div>
 
   <header>
     <div class="logo">
@@ -557,6 +569,61 @@
     window.onload = () => {
       document.querySelector('.big-card').style.opacity = "1";
     };
+  </script>
+
+   <!-- ═══════════════════════════════════════════════
+       BLUE SWIPE TRANSITION
+       Paste this block into every plugin page too.
+  ═══════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var overlay = document.getElementById('swipe-overlay');
+      var DURATION = 420;
+      var EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+
+      // ENTER — overlay starts at translateX(0) covering screen.
+      // Two rAF calls ensure the browser has painted before we animate.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          overlay.style.transition = 'transform ' + DURATION + 'ms ' + EASE;
+          overlay.style.transform = 'translateX(100%)';
+        });
+      });
+
+      // LEAVE — intercept same-site link clicks
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+
+        var href = link.getAttribute('href');
+        if (
+          !href ||
+          href.startsWith('#') ||
+          href.startsWith('mailto:') ||
+          href.startsWith('tel:') ||
+          href.startsWith('javascript:') ||
+          link.target === '_blank'
+        ) return;
+
+        e.preventDefault();
+
+        // Snap overlay to left edge (off-screen), no animation
+        overlay.style.transition = 'none';
+        overlay.style.transform = 'translateX(-100%)';
+
+        // Force reflow so the snap registers
+        overlay.getBoundingClientRect();
+
+        // Animate in — covers the screen
+        overlay.style.transition = 'transform ' + DURATION + 'ms ' + EASE;
+        overlay.style.transform = 'translateX(0%)';
+
+        // Navigate once covered
+        setTimeout(function () {
+          window.location.href = link.href;
+        }, DURATION);
+      });
+    })();
   </script>
 </body>
 </html>

@@ -8,16 +8,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
   <link rel="stylesheet" href="styles.css?v=2">
+
+  <style>
+    #swipe-overlay {
+      position: fixed;
+      inset: 0;
+      background: #2563eb;
+      z-index: 99999;
+      /* Starts fully covering the screen on every page load */
+      transform: translateX(0%);
+      pointer-events: none;
+      will-change: transform;
+    }
+  </style>
 </head>
 <body class="dark">
+
+  <div id="swipe-overlay"></div>
 
   <header>
     <div class="logo">
       <img src="semi.png" alt="Logo" class="nav-logo"> Moosh
     </div>
     <nav>
-      <ul class="nav-links">
-      </ul>
+      <ul class="nav-links"></ul>
       <button class="toggle-btn" id="themeToggle">☀️</button>
     </nav>
   </header>
@@ -139,6 +153,62 @@
     <p>Moosh304 2026 — Hi</p>
   </footer>
 
+  <!-- ═══════════════════════════════════════════════
+       BLUE SWIPE TRANSITION
+       Paste this block into every plugin page too.
+  ═══════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      var overlay = document.getElementById('swipe-overlay');
+      var DURATION = 420;
+      var EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
+
+      // ENTER — overlay starts at translateX(0) covering screen.
+      // Two rAF calls ensure the browser has painted before we animate.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          overlay.style.transition = 'transform ' + DURATION + 'ms ' + EASE;
+          overlay.style.transform = 'translateX(100%)';
+        });
+      });
+
+      // LEAVE — intercept same-site link clicks
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[href]');
+        if (!link) return;
+
+        var href = link.getAttribute('href');
+        if (
+          !href ||
+          href.startsWith('#') ||
+          href.startsWith('mailto:') ||
+          href.startsWith('tel:') ||
+          href.startsWith('javascript:') ||
+          link.target === '_blank'
+        ) return;
+
+        e.preventDefault();
+
+        // Snap overlay to left edge (off-screen), no animation
+        overlay.style.transition = 'none';
+        overlay.style.transform = 'translateX(-100%)';
+
+        // Force reflow so the snap registers
+        overlay.getBoundingClientRect();
+
+        // Animate in — covers the screen
+        overlay.style.transition = 'transform ' + DURATION + 'ms ' + EASE;
+        overlay.style.transform = 'translateX(0%)';
+
+        // Navigate once covered
+        setTimeout(function () {
+          window.location.href = link.href;
+        }, DURATION);
+      });
+    })();
+  </script>
+
+  <!-- Page-specific JS -->
   <script>
     const toggleBtn = document.getElementById("themeToggle");
     toggleBtn.addEventListener("click", () => {
@@ -161,7 +231,6 @@
 
     const contactBtn = document.getElementById('contactBtn');
     const copyMessage = document.getElementById('copyMessage');
-
     contactBtn.addEventListener('click', (e) => {
       e.preventDefault();
       navigator.clipboard.writeText('mooshbrixa').then(() => {
@@ -170,5 +239,6 @@
       });
     });
   </script>
+
 </body>
 </html>
