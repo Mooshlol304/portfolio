@@ -73,6 +73,12 @@ header {
   transition: 0.5s;
 }
 
+nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
 .nav-links {
   list-style: none;
   display: flex;
@@ -97,6 +103,69 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ===== Hamburger ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  flex-shrink: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav dropdown */
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(22, 60, 140, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding: 16px 5%;
+  z-index: 998;
+}
+
+.nav-dropdown.open {
+  display: block;
+}
+
+.nav-dropdown ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nav-dropdown ul a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 0.9;
 }
 
 /* ===== Hero ===== */
@@ -162,37 +231,33 @@ header {
   white-space: nowrap;
 }
 
-/* Paper — blue */
 .tag-paper {
   background: rgba(67, 138, 230, 0.18);
   color: #438ae6;
   border: 1px solid rgba(67, 138, 230, 0.35);
 }
 
-/* Folia — teal/green */
 .tag-folia {
   background: rgba(0, 200, 83, 0.15);
   color: #00c853;
   border: 1px solid rgba(0, 200, 83, 0.3);
 }
 
-/* Version — neutral grey */
 .tag-version {
   background: rgba(148, 163, 184, 0.15);
   color: #94a3b8;
   border: 1px solid rgba(148, 163, 184, 0.25);
 }
 
-/* Type label — amber */
 .tag-type {
   background: rgba(251, 191, 36, 0.12);
   color: #f59e0b;
   border: 1px solid rgba(251, 191, 36, 0.25);
 }
 
-/* ===== THE FIXED SCROLLER ===== */
+/* ===== Scroll Wrapper ===== */
 .scroll-wrapper {
-  width: 125%;
+  width: 100%;
   overflow: hidden;
   padding: 20px 0;
   position: relative;
@@ -249,7 +314,6 @@ header {
   display: inline-block;
 }
 
-/* Skills Card override */
 .skill-card {
   text-align: center;
   min-width: 180px;
@@ -277,9 +341,113 @@ footer {
   z-index: 2000;
   transition: 0.4s;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  /* Header */
+  header {
+    padding: 0.85rem 4%;
+    position: relative; /* so dropdown is relative to header */
+  }
+
+  .logo {
+    font-size: 1.2rem;
+  }
+
+  /* Hide desktop nav links, show hamburger */
+  nav > .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* Hero */
+  #hero {
+    padding: 60px 5% 70px;
+    clip-path: ellipse(200% 100% at 50% 0%);
+  }
+
+  .LogoContainer img {
+    width: 100px;
+    height: 100px;
+  }
+
+  #hero h1 {
+    font-size: 2rem;
+  }
+
+  #hero p {
+    font-size: 0.9rem;
+  }
+
+  /* Sections */
+  .blog-section {
+    padding: 50px 4%;
+  }
+
+  .blog-section h2 {
+    font-size: 1.7rem;
+    margin-bottom: 28px;
+  }
+
+  /* Featured cards — stack to single column */
+  .blog-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Featured full-width cards — remove forced min-width */
+  .blog-card[style*="min-width: 100%"] {
+    min-width: unset !important;
+    width: 100%;
+  }
+
+  /* Scroll cards — narrower on mobile */
+  .scroll-wrapper .blog-card {
+    min-width: 260px;
+    max-width: 280px;
+    padding: 20px;
+  }
+
+  .skill-card {
+    min-width: 130px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    font-size: 1.1rem;
+    gap: 8px;
+  }
+
+  .nav-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  #hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .blog-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .blog-card {
+    padding: 20px;
+  }
+
+  footer {
+    padding: 35px 5%;
+    font-size: 0.9rem;
+  }
 }

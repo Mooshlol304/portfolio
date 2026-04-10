@@ -7,7 +7,7 @@
   <link rel="icon" href="../pfp.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=3">
   <style>
     .showcase-container {
       padding: 60px 5%;
@@ -106,7 +106,8 @@
       color: #ccc;
     }
 
-    /* Command/permission table */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
     .cmd-table {
       width: 100%;
       border-collapse: collapse;
@@ -136,7 +137,6 @@
       white-space: nowrap;
     }
 
-    /* Dupe-safe compat table */
     .compat-table {
       width: 100%;
       border-collapse: collapse;
@@ -172,10 +172,8 @@
       font-size: 0.85rem;
       opacity: 0.8;
     }
-
     .compat-table a:hover { opacity: 1; text-decoration: underline; }
 
-    /* Config block */
     .config-block {
       background: #1a1a1a;
       border: 1px solid #333;
@@ -193,7 +191,6 @@
     .config-key { color: #79b8ff; }
     .config-value { color: #f0a040; }
 
-    /* Platform badges */
     .platform-row {
       display: flex;
       gap: 12px;
@@ -215,7 +212,6 @@
     .platform-badge strong { color: var(--primary); }
     .platform-badge span { color: #aaa; font-size: 0.82rem; }
 
-    /* Install steps */
     .install-steps {
       counter-reset: step-counter;
       list-style: none;
@@ -282,7 +278,6 @@
       margin-top: 15px;
     }
 
-    /* Modrinth Button */
     .modrinth-btn {
       display: inline-flex;
       align-items: center;
@@ -322,26 +317,30 @@
     }
 
     @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .feature-header { flex-direction: column; align-items: flex-start; }
-      .big-card { padding: 30px 20px; }
-      .big-card h1 { font-size: 2.2rem; }
+      .showcase-container { padding: 30px 4%; }
+      .big-card { padding: 24px 18px; }
+      .big-card h1 { font-size: 2rem; }
+      .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+      .feature-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .feature-block { padding: 18px; }
+      .intro-text { font-size: 1rem; }
+      .platform-badge { font-size: 0.82rem; padding: 6px 10px; }
     }
   </style>
   <style>
-  #swipe-overlay {
-    position: fixed;
-    inset: 0;
-    background: #2563eb;
-    z-index: 99999;
-    transform: translateX(0%);
-    pointer-events: none;
-    will-change: transform;
-  }
-</style>
+    #swipe-overlay {
+      position: fixed;
+      inset: 0;
+      background: #2563eb;
+      z-index: 99999;
+      transform: translateX(0%);
+      pointer-events: none;
+      will-change: transform;
+    }
+  </style>
 </head>
 <body class="dark">
-    <div id="swipe-overlay"></div>
+  <div id="swipe-overlay"></div>
 
   <header>
     <div class="logo">
@@ -352,8 +351,17 @@
         <li><a href="../index.html">Home</a></li>
       </ul>
       <button class="toggle-btn" id="themeToggle">☀️</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
   </header>
+
+  <div class="nav-dropdown" id="navDropdown">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+    </ul>
+  </div>
 
   <main class="showcase-container">
     <div class="big-card">
@@ -371,7 +379,6 @@
           proximity, and collapses them into a single orb — no XP lost, no exploits, no drama.
         </p>
 
-        <!-- Features -->
         <div class="feature-block">
           <div class="feature-header">
             <span class="feature-icon">🔁</span>
@@ -438,58 +445,60 @@
             orb clusters. The final value is clamped to <span class="inline-code">Integer.MAX_VALUE</span> as 
             a hard ceiling.
           </div>
-          <table class="compat-table" style="margin-top: 20px;">
-            <thead>
-              <tr>
-                <th>Plugin</th>
-                <th>Repository</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Experience Manager (XPM)</td>
-                <td><a href="https://github.com/jwkerr/XPManager" target="_blank">github.com/jwkerr/XPManager</a></td>
-              </tr>
-              <tr>
-                <td>BottleEXP</td>
-                <td><a href="https://github.com/Mooshlol304/BottleEXP-1.21.5" target="_blank">github.com/Mooshlol304/BottleEXP-1.21.5</a></td>
-              </tr>
-              <tr>
-                <td>XP Bottling</td>
-                <td><a href="https://github.com/HoneyBerries/XPBottling" target="_blank">github.com/HoneyBerries/XPBottling</a></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-scroll">
+            <table class="compat-table" style="margin-top: 20px;">
+              <thead>
+                <tr>
+                  <th>Plugin</th>
+                  <th>Repository</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Experience Manager (XPM)</td>
+                  <td><a href="https://github.com/jwkerr/XPManager" target="_blank">github.com/jwkerr/XPManager</a></td>
+                </tr>
+                <tr>
+                  <td>BottleEXP</td>
+                  <td><a href="https://github.com/Mooshlol304/BottleEXP-1.21.5" target="_blank">github.com/Mooshlol304/BottleEXP-1.21.5</a></td>
+                </tr>
+                <tr>
+                  <td>XP Bottling</td>
+                  <td><a href="https://github.com/HoneyBerries/XPBottling" target="_blank">github.com/HoneyBerries/XPBottling</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Commands -->
         <div class="feature-block">
           <div class="feature-header">
             <span class="feature-icon">🔧</span>
             <h3>Commands &amp; Permissions</h3>
           </div>
           <p class="feature-desc">All commands require the <span class="inline-code">xpmerge.admin</span> permission, which defaults to OP only.</p>
-          <table class="cmd-table">
-            <thead>
-              <tr>
-                <th>Command</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>/xpmerge status</td>
-                <td>Shows current interval, radius, debug state, and total orbs merged</td>
-              </tr>
-              <tr>
-                <td>/xpmerge reload</td>
-                <td>Hot-reloads config and restarts the merge task</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-scroll">
+            <table class="cmd-table">
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>/xpmerge status</td>
+                  <td>Shows current interval, radius, debug state, and total orbs merged</td>
+                </tr>
+                <tr>
+                  <td>/xpmerge reload</td>
+                  <td>Hot-reloads config and restarts the merge task</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Config -->
         <div class="feature-block">
           <div class="feature-header">
             <span class="feature-icon">⚙️</span>
@@ -504,16 +513,13 @@
             <span class="config-key">merge-interval</span>: <span class="config-value">5</span><br>
             <br>
             <span class="config-comment"># Block radius within which orbs are merged together.</span><br>
-            <span class="config-comment"># All orbs within this distance of each other collapse into one.</span><br>
             <span class="config-key">merge-radius</span>: <span class="config-value">20.00</span><br>
             <br>
             <span class="config-comment"># Print a line to console every time orbs are merged.</span><br>
-            <span class="config-comment"># Turn off in production.</span><br>
             <span class="config-key">debug</span>: <span class="config-value">false</span>
           </div>
         </div>
 
-        <!-- Installation -->
         <div class="feature-block">
           <div class="feature-header">
             <span class="feature-icon">📦</span>
@@ -539,18 +545,9 @@
       </div>
 
       <div class="stats-grid">
-        <div class="stat-item">
-          <span>Platform</span>
-          <strong>Paper / Folia</strong>
-        </div>
-        <div class="stat-item">
-          <span>License</span>
-          <strong>MIT</strong>
-        </div>
-        <div class="stat-item">
-          <span>Category</span>
-          <strong>Performance</strong>
-        </div>
+        <div class="stat-item"><span>Platform</span><strong>Paper / Folia</strong></div>
+        <div class="stat-item"><span>License</span><strong>MIT</strong></div>
+        <div class="stat-item"><span>Category</span><strong>Performance</strong></div>
       </div>
     </div>
   </main>
@@ -566,62 +563,47 @@
       toggleBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
     });
 
+    const hamburger = document.getElementById("hamburger");
+    const navDropdown = document.getElementById("navDropdown");
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("open");
+      navDropdown.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!hamburger.contains(e.target) && !navDropdown.contains(e.target)) {
+        hamburger.classList.remove("open");
+        navDropdown.classList.remove("open");
+      }
+    });
+
     window.onload = () => {
       document.querySelector('.big-card').style.opacity = "1";
     };
   </script>
 
-   <!-- ═══════════════════════════════════════════════
-       BLUE SWIPE TRANSITION
-       Paste this block into every plugin page too.
-  ═══════════════════════════════════════════════ -->
   <script>
     (function () {
       var overlay = document.getElementById('swipe-overlay');
       var DURATION = 420;
       var EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
-
-      // ENTER — overlay starts at translateX(0) covering screen.
-      // Two rAF calls ensure the browser has painted before we animate.
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           overlay.style.transition = 'transform ' + DURATION + 'ms ' + EASE;
           overlay.style.transform = 'translateX(100%)';
         });
       });
-
-      // LEAVE — intercept same-site link clicks
       document.addEventListener('click', function (e) {
         var link = e.target.closest('a[href]');
         if (!link) return;
-
         var href = link.getAttribute('href');
-        if (
-          !href ||
-          href.startsWith('#') ||
-          href.startsWith('mailto:') ||
-          href.startsWith('tel:') ||
-          href.startsWith('javascript:') ||
-          link.target === '_blank'
-        ) return;
-
+        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:') || link.target === '_blank') return;
         e.preventDefault();
-
-        // Snap overlay to left edge (off-screen), no animation
         overlay.style.transition = 'none';
         overlay.style.transform = 'translateX(-100%)';
-
-        // Force reflow so the snap registers
         overlay.getBoundingClientRect();
-
-        // Animate in — covers the screen
         overlay.style.transition = 'transform ' + DURATION + 'ms ' + EASE;
         overlay.style.transform = 'translateX(0%)';
-
-        // Navigate once covered
-        setTimeout(function () {
-          window.location.href = link.href;
-        }, DURATION);
+        setTimeout(function () { window.location.href = link.href; }, DURATION);
       });
     })();
   </script>
